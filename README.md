@@ -1,11 +1,11 @@
-# API REST de Chat em Tempo Real com Redis 🚀
+# API REST de Chat em Tempo Real com Redis 
 ### Projeto Acadêmico — Universidade de Fortaleza (UNIFOR)
 **Disciplina:** Bancos de Dados NoSQL  
 **Objetivo:** Demonstrar o uso prático de um banco de dados NoSQL do paradigma **Chave-Valor (Redis)** em um cenário de Chat em tempo real (estilo WhatsApp/Slack), aplicando operações completas de CRUD de forma containerizada.
 
 ---
 
-## 🛠️ Tecnologias Utilizadas
+## Tecnologias Utilizadas
 
 *   **Runtime:** Node.js (v20-alpine)
 *   **Linguagem:** TypeScript (Tipagem estática estrita)
@@ -15,7 +15,7 @@
 
 ---
 
-## 📐 Modelagem de Dados no Redis (Chave-Valor)
+## Modelagem de Dados no Redis (Chave-Valor)
 
 Para implementar o fluxo do Chat de forma otimizada no Redis, utilizamos duas estruturas nativas:
 
@@ -32,7 +32,7 @@ Para implementar o fluxo do Chat de forma otimizada no Redis, utilizamos duas es
 
 ---
 
-## 📁 Estrutura de Arquivos do Projeto
+## Estrutura de Arquivos do Projeto
 
 ```text
 ├── src/
@@ -50,7 +50,7 @@ Para implementar o fluxo do Chat de forma otimizada no Redis, utilizamos duas es
 
 ---
 
-## 🚀 Como Iniciar a Aplicação
+## Como Iniciar a Aplicação
 
 Certifique-se de possuir o **Docker** e o **Docker Compose** instalados em sua máquina.
 
@@ -67,7 +67,7 @@ Certifique-se de possuir o **Docker** e o **Docker Compose** instalados em sua m
 
 ---
 
-## 📡 Fluxo de Teste da API (CRUD)
+## Fluxo de Teste da API (CRUD)
 
 Você pode testar todas as rotas da API utilizando clientes HTTP como **Postman**, **Insomnia** ou diretamente através do terminal com comandos **cURL**.
 
@@ -79,9 +79,9 @@ Envia os dados de uma mensagem para persistência no Redis (Hash + List).
 *   **Corpo da Requisição (JSON):**
     ```json
     {
-      "chatId": "sala_slack_dev",
+      "chatId": "sala_dev",
       "msgId": "msg_001",
-      "usuario": "Carlos",
+      "usuario": "Alan",
       "texto": "Olá mundo!"
     }
     ```
@@ -89,14 +89,14 @@ Envia os dados de uma mensagem para persistência no Redis (Hash + List).
     ```bash
     curl -X POST http://localhost:3000/mensagens \
       -H "Content-Type: application/json" \
-      -d '{"chatId": "sala_slack_dev", "msgId": "msg_001", "usuario": "Carlos", "texto": "Olá mundo!"}'
+      -d '{"chatId": "sala_dev", "msgId": "msg_001", "usuario": "Alan", "texto": "Olá mundo!"}'
     ```
 
-> 💡 **Dica de teste:** Crie uma segunda mensagem com ID `msg_002` para validar a ordenação de lista:
+>  **Dica de teste:** Crie uma segunda mensagem com ID `msg_002` para validar a ordenação de lista:
 > ```bash
 > curl -X POST http://localhost:3000/mensagens \
 >   -H "Content-Type: application/json" \
->   -d '{"chatId": "sala_slack_dev", "msgId": "msg_002", "usuario": "Ana", "texto": "Oi pessoal, tudo bem?"}'
+>   -d '{"chatId": "sala_dev", "msgId": "msg_002", "usuario": "Ana", "texto": "Oi pessoal, tudo bem?"}'
 > ```
 
 ---
@@ -107,20 +107,20 @@ Busca a lista de mensagens associadas a uma sala específica em ordem de envio.
 *   **Rota:** `GET /mensagens/:chatId`
 *   **Exemplo de cURL:**
     ```bash
-    curl http://localhost:3000/mensagens/sala_slack_dev
+    curl http://localhost:3000/mensagens/sala_dev
     ```
 *   **Resposta Esperada (JSON):**
     ```json
     [
       {
-        "chatId": "sala_slack_dev",
+        "chatId": "sala_dev",
         "msgId": "msg_001",
-        "usuario": "Carlos",
+        "usuario": "Alan",
         "texto": "Olá mundo!",
         "timestamp": "1716744821000"
       },
       {
-        "chatId": "sala_slack_dev",
+        "chatId": "sala_dev",
         "msgId": "msg_002",
         "usuario": "Ana",
         "texto": "Oi pessoal, tudo bem?",
@@ -157,13 +157,13 @@ Remove o ID da mensagem da lista correspondente do chat e apaga o Hash de dados 
 *   **Rota:** `DELETE /mensagens/:chatId/:msgId`
 *   **Exemplo de cURL:**
     ```bash
-    curl -X DELETE http://localhost:3000/mensagens/sala_slack_dev/msg_001
+    curl -X DELETE http://localhost:3000/mensagens/sala_dev/msg_001
     ```
 *   **Resposta Esperada (JSON):**
     ```json
     {
       "success": true,
-      "message": "Mensagem 'msg_001' removida com sucesso do chat 'sala_slack_dev'."
+      "message": "Mensagem 'msg_001' removida com sucesso do chat 'sala_dev'."
     }
     ```
 
@@ -182,11 +182,11 @@ Durante a apresentação ou testes, você pode inspecionar como o Redis está or
     ```redis
     KEYS *
     ```
-    *(Você verá saídas como `chat:sala_slack_dev` e `mensagem:msg_002`)*
+    *(Você verá saídas como `chat:sala_dev` e `mensagem:msg_002`)*
 
 3.  **Verifique a lista de ordenação do Chat:**
     ```redis
-    LRANGE chat:sala_slack_dev 0 -1
+    LRANGE chat:sala_dev 0 -1
     ```
 
 4.  **Veja todos os campos de uma Mensagem específica:**
@@ -197,9 +197,7 @@ Durante a apresentação ou testes, você pode inspecionar como o Redis está or
 ---
 
 ## 👥 Integrantes do Grupo
-
-Insira as informações acadêmicas do grupo aqui para a entrega final:
-*   **Aluno 1:** [Nome completo / Matrícula]
-*   **Aluno 2:** [Nome completo / Matrícula]
-*   **Aluno 3:** [Nome completo / Matrícula]
-*   **Aluno 4:** [Nome completo / Matrícula]
+*   Abel Fonteles Lopes - **2224188**
+*   Fabricio Oliveira de Sousa - **2310346**
+*   José Arthur Leite Brito - **2315760**
+*   Saulo da Silva Benício - **2314224**

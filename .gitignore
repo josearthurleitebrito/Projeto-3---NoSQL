@@ -1,0 +1,8 @@
+# Sincronização de dependências
+node_modules/
+
+# Pasta de build compilada pelo TypeScript (dist)
+dist/
+
+# Arquivos do sistema operacional Mac
+.DS_Store

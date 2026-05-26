@@ -1,0 +1,40 @@
+version: '3.8'
+
+services:
+  # Banco de Dados Redis (Chave-Valor)
+  redis-db:
+    image: redis:alpine
+    container_name: redis-db
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    # Health check para garantir que o Redis esteja pronto antes da API iniciar
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: always
+
+  # API REST em Node.js com TypeScript
+  api-chat:
+    build: .
+    container_name: api-chat
+    ports:
+      - "3000:3000"
+    environment:
+      - REDIS_URL=redis://redis-db:6379
+      - PORT=3000
+    depends_on:
+      redis-db:
+        condition: service_healthy
+    # Mapeamento de volumes para permitir Live Reload (hot-reload) em ambiente de desenvolvimento
+    volumes:
+      - .:/usr/src/app
+      - /usr/src/app/node_modules
+    restart: always
+
+volumes:
+  redis_data:
+    driver: local

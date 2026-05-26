@@ -169,7 +169,7 @@ Remove o ID da mensagem da lista correspondente do chat e apaga o Hash de dados 
 
 ---
 
-## 🔍 Visualizando os Dados no Redis (CLI)
+## Visualizando os Dados no Redis (CLI)
 
 Durante a apresentação ou testes, você pode inspecionar como o Redis está organizando e persistindo as estruturas de dados de forma nativa.
 
